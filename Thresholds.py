@@ -128,22 +128,13 @@ def LM(a, m, omega):
     kap = kappa_R(a, m)
 
     # Reduced coefficient b_low / delta^2.
-    b = ((2.0 * u / (omega + 1.0) - 2.0 * math.pi * (1.0 + 3.0 * a)) ** 2) / (
-        omega + 1.0
-    )
+    b = ((2.0 * u / (omega + 1.0) - 2.0 * math.pi * (1.0 + 3.0 * a)) ** 2) / (omega + 1.0)
 
     # Reduced coefficient H_up / delta^2.
-    H = (
-        8.0 * math.pi**2 * (1.0 + 3.0 * a) ** 2
-        + 16.0 * math.pi**2 * mu_a * v / (omega - 1.0)
-        + 16.0 * math.pi * (1.0 + 3.0 * a) * v / (omega - 1.0) ** 2
-        + 8.0 * v * v / (omega - 1.0) ** 3
-    )
+    H = (8.0 * math.pi**2 * (1.0 + 3.0 * a) ** 2 + 16.0 * math.pi**2 * mu_a * v) / (omega - 1.0)+ 16.0 * math.pi * (1.0 + 3.0 * a) * v / (omega - 1.0) ** 2 + 8.0 * v * v / (omega - 1.0) ** 3
 
     # Right-hand side of (1.4), reduced by delta^2.
-    rhs = (v * (omega + 1.0) / (2.0 * m)) * (
-        8.0 * v * v / (omega - 1.0) ** 3 - 2.0 * b * b / H
-    )
+    rhs = (v * (omega + 1.0) / (2.0 * m)) * (8.0 * v * v / (omega - 1.0) ** 3 - 2.0 * b * b / H)
 
     return rhs / kap
 
